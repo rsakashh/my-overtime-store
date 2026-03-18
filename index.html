@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Overtime — বেতন · ওভারটাইম · নাইট বিল</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060b18;
+    --bg2: #0a1020;
+    --bg3: #0f1a2e;
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --purple: #8b5cf6;
+    --text: #f0f4ff;
+    --muted: #94a3b8;
+    --border: rgba(59,130,246,0.15);
+    --card: rgba(15,26,46,0.8);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(6,11,24,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo span {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-logo .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent), #1d4ed8);
+    color: #fff !important;
+    padding: 9px 22px;
+    border-radius: 99px;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 120px 40px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%);
+    top: 20%; right: 10%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.3);
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    color: var(--accent2);
+    font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '●';
+    font-size: 8px;
+    color: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 .line1 { display: block; color: var(--text); }
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent2), var(--purple), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 400;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.3s both;
+    margin-bottom: 70px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--accent), #1d4ed8);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(59,130,246,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(59,130,246,0.45);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-2px);
+  }
+
+  /* Phone mockup */
+  .phone-mockup {
+    position: relative;
+    display: inline-block;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .phone-frame {
+    width: 240px;
+    height: 480px;
+    background: linear-gradient(145deg, #1a2744, #0f1a2e);
+    border-radius: 40px;
+    border: 2px solid rgba(59,130,246,0.25);
+    box-shadow:
+      0 40px 80px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(255,255,255,0.05),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .phone-screen {
+    position: absolute;
+    inset: 8px;
+    background: #0f3460;
+    border-radius: 33px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phone-header {
+    background: #0f3460;
+    padding: 16px 12px 8px;
+    text-align: center;
+  }
+
+  .phone-header-title {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .phone-header-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 8px;
+    margin-top: 2px;
+  }
+
+  .phone-tabs {
+    display: flex;
+    background: rgba(0,0,0,0.2);
+    margin: 6px;
+    border-radius: 8px;
+    padding: 3px;
+  }
+
+  .phone-tab {
+    flex: 1;
+    text-align: center;
+    padding: 4px;
+    font-size: 7px;
+    color: rgba(255,255,255,0.5);
+    border-radius: 6px;
+  }
+
+  .phone-tab.active {
+    background: #2563eb;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .phone-body {
+    flex: 1;
+    padding: 6px;
+    overflow: hidden;
+  }
+
+  .phone-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 5px;
+  }
+
+  .phone-card-title {
+    font-size: 7px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 4px;
+  }
+
+  .phone-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+
+  .phone-label { font-size: 6px; color: rgba(255,255,255,0.5); }
+  .phone-value { font-size: 7px; font-weight: 700; color: #60a5fa; }
+  .phone-value.green { color: #34d399; }
+  .phone-value.gold { color: #fbbf24; }
+
+  .phone-total {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .phone-total-label { font-size: 6px; color: rgba(255,255,255,0.7); }
+  .phone-total-value { font-size: 11px; font-weight: 800; color: #fff; }
+
+  .phone-glow {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 80px;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.3), transparent);
+    pointer-events: none;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.5s both;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .stat-num span {
+    background: linear-gradient(135deg, var(--accent2), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  /* ── FEATURES ── */
+  #features {
+    padding: 100px 0;
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .features-header .section-sub {
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59,130,246,0.35);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 30px rgba(59,130,246,0.08);
+  }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .feature-icon.blue { background: rgba(59,130,246,0.15); }
+  .feature-icon.green { background: rgba(16,185,129,0.15); }
+  .feature-icon.gold { background: rgba(245,158,11,0.15); }
+  .feature-icon.purple { background: rgba(139,92,246,0.15); }
+  .feature-icon.red { background: rgba(239,68,68,0.15); }
+  .feature-icon.cyan { background: rgba(6,182,212,0.15); }
+
+  .feature-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── SCREENSHOTS ── */
+  #screenshots {
+    padding: 100px 0;
+    background: linear-gradient(180deg, transparent, rgba(15,26,46,0.5), transparent);
+  }
+
+  .screenshots-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  /* ── Carousel ── */
+  .carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    touch-action: pan-y;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .carousel-track.dragging {
+    transition: none;
+    cursor: grabbing;
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .carousel-dot {
+    width: 8px; height: 8px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.2);
+    transition: background 0.3s, width 0.3s;
+    cursor: pointer;
+  }
+
+  .carousel-dot.active {
+    background: var(--accent);
+    width: 22px;
+  }
+
+  .carousel-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .carousel-arrow {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .carousel-arrow:hover {
+    background: rgba(59,130,246,0.2);
+    border-color: rgba(59,130,246,0.5);
+  }
+
+  .mini-phone {
+    width: 160px;
+    height: 320px;
+    background: linear-gradient(145deg, #1a2744, #0f1a2e);
+    border-radius: 28px;
+    border: 1.5px solid rgba(59,130,246,0.2);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .mini-phone.active-slide {
+    transform: translateY(-12px);
+    border-color: rgba(59,130,246,0.5);
+    box-shadow: 0 40px 70px rgba(0,0,0,0.5), 0 0 30px rgba(59,130,246,0.12);
+  }
+
+  .mini-phone.raised { transform: translateY(-20px); }
+
+  .mini-screen {
+    height: 100%;
+    padding: 10px 8px;
+    background: #0d1b35;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ms-header {
+    background: #0f3460;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    font-size: 8px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 700;
+  }
+
+  .ms-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 7px;
+    padding: 7px;
+  }
+
+  .ms-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+
+  .ms-lbl { font-size: 6px; color: rgba(255,255,255,0.45); }
+  .ms-val { font-size: 6px; font-weight: 700; color: #60a5fa; }
+  .ms-val.g { color: #34d399; }
+
+  .ms-big {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    border-radius: 7px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .ms-big-lbl { font-size: 6px; color: rgba(255,255,255,0.6); }
+  .ms-big-val { font-size: 14px; font-weight: 800; color: #fff; }
+
+  .ms-worker {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 5px;
+  }
+
+  .ms-avatar {
+    width: 22px; height: 22px;
+    background: #2563eb;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #fff;
+  }
+
+  .ms-name { font-size: 7px; font-weight: 700; color: rgba(255,255,255,0.8); }
+  .ms-role { font-size: 6px; color: rgba(255,255,255,0.4); }
+
+  .ms-chip {
+    display: inline-flex;
+    font-size: 6px;
+    padding: 2px 5px;
+    border-radius: 99px;
+    background: rgba(16,185,129,0.2);
+    color: #34d399;
+    font-weight: 700;
+    margin-left: auto;
+  }
+
+  .screenshots-text .section-sub { margin-bottom: 30px; }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .feature-list li .check {
+    width: 22px; height: 22px;
+    background: rgba(16,185,129,0.15);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  /* ── DOWNLOAD ── */
+  #download {
+    padding: 100px 0;
+  }
+
+  .download-box {
+    background: linear-gradient(135deg, #0f1a2e, #1a1040);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-radius: 28px;
+    padding: 70px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .download-box::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 300px;
+    background: radial-gradient(ellipse, rgba(139,92,246,0.12), transparent);
+    pointer-events: none;
+  }
+
+  .download-box .section-tag { justify-content: center; }
+
+  .download-box .section-title { margin-bottom: 14px; }
+
+  .download-box .section-sub {
+    margin: 0 auto 40px;
+    max-width: 440px;
+    text-align: center;
+  }
+
+  .download-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .play-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #1a2744, #0f3460);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .play-store-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(59,130,246,0.6);
+    box-shadow: 0 12px 40px rgba(59,130,246,0.2);
+  }
+
+  .play-store-icon { font-size: 28px; }
+
+  .play-store-text { text-align: left; }
+  .play-store-text small { display: block; font-size: 11px; color: var(--muted); }
+  .play-store-text strong { display: block; font-size: 16px; font-weight: 700; }
+
+  .play-badge-link {
+    display: inline-block;
+    transition: transform 0.2s, filter 0.2s;
+  }
+
+  .play-badge-link:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+  }
+
+  .play-badge-img {
+    height: 72px;
+    width: auto;
+    border-radius: 12px;
+  }
+
+  .download-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+
+  .download-note span { color: var(--green); font-weight: 600; }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 100px 0;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .contact-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(59,130,246,0.4);
+  }
+
+  .contact-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .contact-icon.web { background: rgba(59,130,246,0.15); }
+  .contact-icon.email { background: rgba(245,158,11,0.15); }
+  .contact-icon.wa { background: rgba(37,211,102,0.15); }
+
+  .contact-info strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .contact-info small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .contact-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .contact-text .section-sub { margin-bottom: 30px; }
+
+  .dev-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+  }
+
+  .dev-avatar {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+
+  .dev-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .dev-bio {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── PRIVACY ── */
+  #privacy {
+    padding: 100px 0;
+    background: linear-gradient(180deg, transparent, rgba(10,16,32,0.8));
+  }
+
+  .privacy-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 50px;
+    backdrop-filter: blur(10px);
+  }
+
+  .privacy-box .section-title { margin-bottom: 30px; }
+
+  .privacy-section {
+    margin-bottom: 28px;
+  }
+
+  .privacy-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .privacy-section p, .privacy-section li {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .privacy-section ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+
+  .privacy-section ul li { margin-bottom: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 40px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .container { padding: 0 20px; }
+    .screenshots-layout,
+    .contact-layout { grid-template-columns: 1fr; }
+    .download-box { padding: 40px 24px; }
+    .privacy-box { padding: 30px 24px; }
+    footer { padding: 30px 20px; flex-direction: column; text-align: center; }
+    .stats-bar { gap: 24px; }
+    .mini-phone { width: 130px; height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">⏱</div>
+    My <span>Overtime</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#screenshots">Preview</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#download" class="nav-cta">Download</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div>
+    <div class="hero-badge">Free Android App · বাংলা & English</div>
+    <h1>
+      <span class="line1">Manage Your</span>
+      <span class="line2">Overtime & Salary</span>
+    </h1>
+    <p class="hero-sub">কর্মীর বেতন, ওভারটাইম ও নাইট বিল সহজে হিসাব করুন। Track workers, calculate salary, overtime & night bills — all in one app.</p>
+    <div class="hero-btns">
+      <a href="#download" class="btn-primary">
+        <span>▶</span> Get it on Play Store
+      </a>
+      <a href="#features" class="btn-secondary">
+        <span>✦</span> See Features
+      </a>
+    </div>
+
+    <!-- Phone mockup -->
+    <div class="phone-mockup">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-header-title">⏱ My Overtime</div>
+            <div class="phone-header-sub">বেতন · ওভারটাইম · নাইট বিল</div>
+          </div>
+          <div style="padding:0 6px 6px">
+            <div class="phone-tabs">
+              <div class="phone-tab">👷 কর্মী</div>
+              <div class="phone-tab active">💰 বেতন</div>
+              <div class="phone-tab">📊 রিপোর্ট</div>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="phone-card">
+              <div class="phone-card-title">📅 মার্চ ২০২৬ — রহিম মিয়া</div>
+              <div class="phone-row">
+                <span class="phone-label">গ্রস বেতন</span>
+                <span class="phone-value">৳১৫,০০০</span>
+              </div>
+              <div class="phone-row">
+                <span class="phone-label">অনুপস্থিতি কর্তন</span>
+                <span class="phone-value" style="color:#f87171">- ৳১,০০০</span>
+              </div>
+              <div class="phone-row">
+                <span class="phone-label">ওভারটাইম</span>
+                <span class="phone-value green">+ ৳২,৪০০</span>
+              </div>
+              <div class="phone-row">
+                <span class="phone-label">নাইট বিল</span>
+                <span class="phone-value gold">+ ৳৮০০</span>
+              </div>
+              <div class="phone-row">
+                <span class="phone-label">হাজিরা বোনাস</span>
+                <span class="phone-value" style="color:#f87171">—</span>
+              </div>
+              <div class="phone-total">
+                <div class="phone-total-label">সর্বমোট</div>
+                <div class="phone-total-value">৳১৭,২০০</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-glow"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar" style="margin-top:50px">
+      <div class="stat-item">
+        <div class="stat-num"><span>100%</span></div>
+        <div class="stat-label">Offline — No internet needed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>2</span></div>
+        <div class="stat-label">Languages (বাংলা & English)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>Free</span></div>
+        <div class="stat-label">Completely free to use</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="features-header reveal">
+      <div class="section-tag">Features</div>
+      <h2 class="section-title">সব কিছু এক জায়গায়</h2>
+      <p class="section-sub">Everything you need to manage your workers' salary, overtime, and attendance — no spreadsheets required.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon blue">👷</div>
+        <h3>Worker Management</h3>
+        <p>কর্মীর নাম, পদবি, বেসিক ও গ্রস বেতন সহজে যোগ, এডিট ও ডিলিট করুন। Manage unlimited workers with all salary details.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon gold">💰</div>
+        <h3>Salary Calculation</h3>
+        <p>অনুপস্থিতি কর্তন, ওভারটাইম, নাইট বিল ও হাজিরা বোনাস সহ সম্পূর্ণ বেতন হিসাব এক ক্লিকে।</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon green">⏱</div>
+        <h3>Overtime Tracking</h3>
+        <p>প্রতিদিনের ওভারটাইম ঘন্টা এন্ট্রি করুন। স্বয়ংক্রিয় বা ম্যানুয়াল OT রেট সেট করুন। তারিখ ও নোট সহ।</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon purple">🌙</div>
+        <h3>Night Bill Entry</h3>
+        <p>রাতের শিফটের বিল আলাদাভাবে ট্র্যাক করুন। প্রতিদিনের নাইট বিল এন্ট্রি ও মোট হিসাব।</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon red">📊</div>
+        <h3>Monthly Reports</h3>
+        <p>মাসভিত্তিক রিপোর্ট দেখুন। সব কর্মীর বেতন একসাথে। Paid/Unpaid মার্ক করুন সহজে।</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon cyan">🌐</div>
+        <h3>Bilingual Support</h3>
+        <p>বাংলা ও ইংরেজি — দুই ভাষায় ব্যবহার করুন। Language যেকোনো সময় switch করুন।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCREENSHOTS -->
+<section id="screenshots">
+  <div class="container">
+    <div class="screenshots-layout">
+      <div class="reveal">
+        <div class="carousel-wrapper" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+
+            <!-- Slide 1: Worker list -->
+            <div class="mini-phone active-slide" data-index="0">
+              <div class="mini-screen">
+                <div class="ms-header">👷 কর্মী তালিকা</div>
+                <div class="ms-worker">
+                  <div class="ms-avatar">র</div>
+                  <div>
+                    <div class="ms-name">রহিম মিয়া</div>
+                    <div class="ms-role">অপারেটর · ৳১৫,০০০</div>
+                  </div>
+                  <div class="ms-chip">✓</div>
+                </div>
+                <div class="ms-worker">
+                  <div class="ms-avatar">ক</div>
+                  <div>
+                    <div class="ms-name">করিম উদ্দিন</div>
+                    <div class="ms-role">হেলপার · ৳১২,০০০</div>
+                  </div>
+                  <div class="ms-chip">✓</div>
+                </div>
+                <div class="ms-worker">
+                  <div class="ms-avatar">জ</div>
+                  <div>
+                    <div class="ms-name">জামাল হোসেন</div>
+                    <div class="ms-role">সুপারভাইজার · ৳২০,০০০</div>
+                  </div>
+                  <div class="ms-chip">✓</div>
+                </div>
+                <div style="background:#2563eb;border-radius:6px;padding:5px;text-align:center;font-size:7px;color:#fff;font-weight:700;margin-top:auto">+ নতুন কর্মী</div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Salary -->
+            <div class="mini-phone" data-index="1">
+              <div class="mini-screen">
+                <div class="ms-header">💰 বেতন হিসাব</div>
+                <div class="ms-card">
+                  <div class="ms-row"><span class="ms-lbl">গ্রস বেতন</span><span class="ms-val">৳১৫,০০০</span></div>
+                  <div class="ms-row"><span class="ms-lbl">কর্তন</span><span class="ms-val" style="color:#f87171">-৳৫০০</span></div>
+                  <div class="ms-row"><span class="ms-lbl">OT (১২ ঘন্টা)</span><span class="ms-val g">+৳২,৪০০</span></div>
+                  <div class="ms-row"><span class="ms-lbl">নাইট বিল</span><span class="ms-val" style="color:#fbbf24">+৳৮০০</span></div>
+                  <div class="ms-row"><span class="ms-lbl">বোনাস</span><span class="ms-val g">+৳৫০০</span></div>
+                </div>
+                <div class="ms-big">
+                  <div class="ms-big-lbl">সর্বমোট</div>
+                  <div class="ms-big-val">৳১৮,২০০</div>
+                </div>
+                <div style="display:flex;gap:4px;margin-top:4px">
+                  <div style="flex:1;background:#10b981;border-radius:5px;padding:4px;text-align:center;font-size:6px;color:#fff;font-weight:700">💾 সেভ</div>
+                  <div style="flex:1;background:rgba(255,255,255,0.08);border-radius:5px;padding:4px;text-align:center;font-size:6px;color:rgba(255,255,255,0.5)">রিসেট</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Report -->
+            <div class="mini-phone" data-index="2">
+              <div class="mini-screen">
+                <div class="ms-header">📊 মার্চ রিপোর্ট</div>
+                <div class="ms-card">
+                  <div class="ms-row"><span class="ms-lbl">রহিম মিয়া</span><span class="ms-val g">✅ Paid</span></div>
+                  <div style="display:flex;gap:3px;margin-bottom:4px">
+                    <div style="flex:1;background:rgba(16,185,129,0.15);border-radius:4px;padding:3px;text-align:center">
+                      <div style="font-size:5px;color:rgba(255,255,255,0.5)">বেতন</div>
+                      <div style="font-size:7px;color:#34d399;font-weight:700">৳১৮,২০০</div>
+                    </div>
+                    <div style="flex:1;background:rgba(245,158,11,0.1);border-radius:4px;padding:3px;text-align:center">
+                      <div style="font-size:5px;color:rgba(255,255,255,0.5)">OT</div>
+                      <div style="font-size:7px;color:#fbbf24;font-weight:700">৳২,৪০০</div>
+                    </div>
+                  </div>
+                  <div class="ms-row"><span class="ms-lbl">করিম উদ্দিন</span><span class="ms-val" style="color:#f87171">⏳ Unpaid</span></div>
+                  <div style="font-size:6px;color:#60a5fa;font-weight:700">৳১৪,৮০০</div>
+                </div>
+                <div style="background:rgba(15,52,96,0.6);border-radius:6px;padding:6px">
+                  <div style="font-size:6px;color:rgba(255,255,255,0.5);margin-bottom:2px">মাসের মোট</div>
+                  <div style="font-size:11px;font-weight:800;color:#fff">৳৬৭,৪০০</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: OT Entry -->
+            <div class="mini-phone" data-index="3">
+              <div class="mini-screen">
+                <div class="ms-header">⏱ ওভারটাইম এন্ট্রি</div>
+                <div class="ms-card">
+                  <div class="ms-row"><span class="ms-lbl">তারিখ</span><span class="ms-val">২০২৬-০৩-০১</span></div>
+                  <div class="ms-row"><span class="ms-lbl">ঘন্টা</span><span class="ms-val">৩ ঘন্টা</span></div>
+                  <div class="ms-row"><span class="ms-lbl">OT রেট</span><span class="ms-val">৳২০০/ঘন্টা</span></div>
+                  <div class="ms-row"><span class="ms-lbl">পরিমাণ</span><span class="ms-val g">৳৬০০</span></div>
+                </div>
+                <div class="ms-card" style="margin-top:4px">
+                  <div class="ms-row"><span class="ms-lbl">২০২৬-০৩-০৫</span><span class="ms-val g">৳৪০০</span></div>
+                  <div class="ms-row"><span class="ms-lbl">২০২৬-০৩-১০</span><span class="ms-val g">৳৬০০</span></div>
+                  <div class="ms-row"><span class="ms-lbl">মোট OT</span><span class="ms-val g">৳২,৪০০</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Dots -->
+        <div class="carousel-dots">
+          <div class="carousel-dot active" onclick="goTo(0)"></div>
+          <div class="carousel-dot" onclick="goTo(1)"></div>
+          <div class="carousel-dot" onclick="goTo(2)"></div>
+          <div class="carousel-dot" onclick="goTo(3)"></div>
+        </div>
+
+        <!-- Arrows -->
+        <div class="carousel-arrows">
+          <button class="carousel-arrow" onclick="goTo(currentSlide - 1)">←</button>
+          <button class="carousel-arrow" onclick="goTo(currentSlide + 1)">→</button>
+        </div>
+      </div>
+
+      <div class="screenshots-text reveal">
+        <div class="section-tag">App Preview</div>
+        <h2 class="section-title">Simple, Fast & Offline</h2>
+        <p class="section-sub">ইন্টারনেট ছাড়াই কাজ করে। সব ডেটা আপনার ফোনে সুরক্ষিত। No account needed — just install and use.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> কর্মী তালিকা — সহজে যোগ ও এডিট</li>
+          <li><span class="check">✓</span> বেতন হিসাব — এক ক্লিকে সম্পূর্ণ</li>
+          <li><span class="check">✓</span> মাসভিত্তিক রিপোর্ট ও রেকর্ড</li>
+          <li><span class="check">✓</span> Paid / Unpaid ট্র্যাকিং</li>
+          <li><span class="check">✓</span> ১০০% Offline — No internet</li>
+          <li><span class="check">✓</span> বাংলা ও English দুই ভাষায়</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="container">
+    <div class="download-box reveal">
+      <div class="section-tag">Download</div>
+      <h2 class="section-title">এখনই ডাউনলোড করুন</h2>
+      <p class="section-sub">Google Play Store থেকে বিনামূল্যে ডাউনলোড করুন। No registration, no subscription.</p>
+      <div class="download-btns">
+        <a href="https://play.google.com/store/apps" target="_blank" class="play-badge-link">
+          <img
+            src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+            alt="Get it on Google Play"
+            class="play-badge-img"
+          />
+        </a>
+        <a href="https://www.mediafire.com/file/nbtmxiiqxoknd2z/my_overtime.apk/file" target="_blank" class="btn-primary" style="text-decoration:none; margin-top: 0;">
+          <span>⬇️</span> Direct APK Download
+        </a>
+      </div>
+      <p class="download-note">✦ <span>Free</span> · Android 6.0+ · No account required · <span>APK Direct Available</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-text reveal">
+        <div class="section-tag">Contact & Support</div>
+        <h2 class="section-title">কোনো সমস্যা?</h2>
+        <p class="section-sub">যেকোনো সমস্যা বা পরামর্শের জন্য যোগাযোগ করুন। আমরা সাহায্য করতে সর্বদা প্রস্তুত।</p>
+
+        <div class="dev-card" style="margin-top:28px">
+          <div class="dev-avatar">👨‍💻</div>
+          <div class="dev-name">RS Akash</div>
+          <p class="dev-bio">Developer & Designer of My Overtime App. Passionate about building useful tools for everyday workers in Bangladesh.</p>
+        </div>
+      </div>
+
+      <div class="contact-cards reveal">
+        <a href="https://rsakashh.github.io/portfolio" target="_blank" class="contact-card">
+          <div class="contact-icon web">🌐</div>
+          <div class="contact-info">
+            <strong>Website / Portfolio</strong>
+            <small>rsakashh.github.io/portfolio</small>
+          </div>
+          <div class="contact-arrow">→</div>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#790b0a18571812180a11390018111616571a1614" class="contact-card">
+          <div class="contact-icon email">📧</div>
+          <div class="contact-info">
+            <strong>Email Support</strong>
+            <small><span class="__cf_email__" data-cfemail="156766743b747e74667d556c747d7a7a3b767a78">[email&#160;protected]</span></small>
+          </div>
+          <div class="contact-arrow">→</div>
+        </a>
+        <a href="https://wa.me/8801321109619" target="_blank" class="contact-card">
+          <div class="contact-icon wa">💬</div>
+          <div class="contact-info">
+            <strong>WhatsApp</strong>
+            <small>+880 1321-109619</small>
+          </div>
+          <div class="contact-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRIVACY -->
+<section id="privacy">
+  <div class="container">
+    <div class="privacy-box reveal">
+      <div class="section-tag">Legal</div>
+      <h2 class="section-title">Privacy Policy</h2>
+
+      <div class="privacy-section">
+        <h3>📋 Overview</h3>
+        <p>My Overtime ("the App") is developed by RS Akash. This privacy policy explains how we handle your data. We are committed to protecting your privacy and ensuring transparency about our practices.</p>
+      </div>
+
+      <div class="privacy-section">
+        <h3>📱 Data Collection & Storage</h3>
+        <p>The App operates entirely offline. All data you enter (worker names, salaries, records) is stored <strong>only on your device</strong>. We do not collect, transmit, or store any personal data on external servers.</p>
+        <ul>
+          <li>Worker information is saved locally using AsyncStorage</li>
+          <li>No account or login required</li>
+          <li>No data is shared with third parties</li>
+          <li>Uninstalling the app removes all stored data</li>
+        </ul>
+      </div>
+
+      <div class="privacy-section">
+        <h3>📢 Advertising (Google AdMob)</h3>
+        <p>The App displays banner advertisements provided by Google AdMob. Google may collect device identifiers and usage data to serve relevant ads. You can opt out of personalized ads in your device settings. For more information, see <a href="https://policies.google.com/privacy" target="_blank" style="color:var(--accent2)">Google's Privacy Policy</a>.</p>
+      </div>
+
+      <div class="privacy-section">
+        <h3>🔒 Permissions</h3>
+        <p>The App may request the following permissions:</p>
+        <ul>
+          <li><strong>Storage:</strong> To save and backup your data as a JSON file</li>
+          <li><strong>Internet:</strong> Required only for displaying ads</li>
+        </ul>
+      </div>
+
+      <div class="privacy-section">
+        <h3>👶 Children's Privacy</h3>
+        <p>This App is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+      </div>
+
+      <div class="privacy-section">
+        <h3>📬 Contact</h3>
+        <p>For privacy-related questions, contact us at <a href="/cdn-cgi/l/email-protection#8dfffeeca3ece6ecfee5cdf4ece5e2e2a3eee2e0" style="color:var(--accent2)"><span class="__cf_email__" data-cfemail="9ceeeffdb2fdf7fdeff4dce5fdf4f3f3b2fff3f1">[email&#160;protected]</span></a>. Last updated: March 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⏱ My Overtime</div>
+  <ul class="footer-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#download">Download</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 RS Akash. All rights reserved.</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Carousel ──
+  const track = document.getElementById('carouselTrack');
+  const dots = document.querySelectorAll('.carousel-dot');
+  const phones = document.querySelectorAll('.mini-phone');
+  let currentSlide = 0;
+  const totalSlides = phones.length;
+  const slideWidth = 180; // phone width + gap
+
+  function goTo(index) {
+    currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
+    const offset = currentSlide * slideWidth;
+    track.style.transform = `translateX(-${offset}px)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    phones.forEach((p, i) => p.classList.toggle('active-slide', i === currentSlide));
+  }
+
+  // Touch / Mouse drag
+  let startX = 0, isDragging = false, dragOffset = 0;
+
+  function onDragStart(e) {
+    isDragging = true;
+    startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+    track.classList.add('dragging');
+  }
+
+  function onDragMove(e) {
+    if (!isDragging) return;
+    const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+    dragOffset = x - startX;
+    const base = currentSlide * slideWidth;
+    track.style.transform = `translateX(${-base + dragOffset}px)`;
+  }
+
+  function onDragEnd() {
+    if (!isDragging) return;
+    isDragging = false;
+    track.classList.remove('dragging');
+    if (dragOffset < -50) goTo(currentSlide + 1);
+    else if (dragOffset > 50) goTo(currentSlide - 1);
+    else goTo(currentSlide);
+    dragOffset = 0;
+  }
+
+  track.addEventListener('mousedown', onDragStart);
+  track.addEventListener('mousemove', onDragMove);
+  track.addEventListener('mouseup', onDragEnd);
+  track.addEventListener('mouseleave', onDragEnd);
+  track.addEventListener('touchstart', onDragStart, { passive: true });
+  track.addEventListener('touchmove', onDragMove, { passive: true });
+  track.addEventListener('touchend', onDragEnd);
+
+  // Nav active link
+  const sections = document.querySelectorAll('section[id]')
